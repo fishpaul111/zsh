@@ -1,11 +1,14 @@
 # default programs
-export EDITOR="nvim"
 if ! command -v nvim >/dev/null 2>&1; then
-    echo "nvim not found on PATH."
+  echo "nvim not found on PATH."
 fi
 if ! command -v fzf >/dev/null 2>&1; then
-    echo "fzf not found on PATH."
+  echo "fzf not found on PATH."
 fi
+if ! command -v tmux >/dev/null 2>&1; then
+  echo "tmux not found on PATH."
+fi
+export EDITOR="nvim"
 export PATH
 # export DISPLAY=:0 # useful for some scripts
 
@@ -14,6 +17,9 @@ alias \
 \
 configzsh='$EDITOR $ZDOTDIR/.zshrc' \
 reloadzsh='source $ZDOTDIR/.zshrc' \
+configtmux='$EDITOR "${XDG_CONFIG_HOME:-$HOME/.config}/tmux/tmux.conf"' \
+reloadtmux='tmux source-file "${XDG_CONFIG_HOME:-$HOME/.config}/tmux/tmux.conf"' \
+c="clear"
 l="ls -lh --color=auto --group-directories-first" \
 ls="ls -h --color=auto --group-directories-first" \
 la="ls -lah --color=auto --group-directories-first" \
@@ -53,8 +59,8 @@ HISTCONTROL=ignoreboth # consecutive duplicates & commands starting with space a
 
 # fzf setup
 if (( $+commands[fzf] )); then
-    source <(fzf --zsh) # allow for fzf history widget
-    bindkey '^R' fzf-history-widget
+  source <(fzf --zsh) # allow for fzf history widget
+  bindkey '^R' fzf-history-widget
 fi
 
 # Use Debian/Ubuntu's batcat executable in fzf previews.
@@ -76,17 +82,17 @@ bindkey "^K" history-search-backward
 
 # set up prompt
 setopt PROMPT_SUBST
-git_rprompt() {
+git_prompt() {
   [[ -e .git ]] || return  # only when .git exists in *current* dir
   local branch dirty
   branch=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null) || return
   git diff --quiet --ignore-submodules HEAD 2>/dev/null
   dirty=$([[ $? -eq 0 ]] && echo "" || echo "*")
-  echo " ${branch}${dirty}"
+  print -r -- "  ${branch//\%/%%}${dirty}"
 }
 NEWLINE=$'\n'
-PROMPT=$NEWLINE'%B%F{red}(%2~)%f %F{red}'$NEWLINE'>%f%b '
-RPROMPT=$'%{\e[1A%}%F{8}$(git_rprompt) [%*]%f%{\e[1B%}'
+PROMPT=$NEWLINE'%B%F{cyan}(%2~)%F{green}$(git_prompt)%f '$NEWLINE'%F{cyan}>%f%b '
+RPROMPT=$'%{\e[1A%} %F{8}[%*]%f%{\e[1B%}'
 
 # autosuggestions
 # requires zsh-autosuggestions
