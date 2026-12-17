@@ -95,7 +95,7 @@ git_prompt() {
   print -r -- "  ${branch//\%/%%}${dirty}"
 }
 NEWLINE=$'\n'
-PROMPT=$NEWLINE'%B%F{cyan}(%2~)%F{green}$(git_prompt)%f '$NEWLINE'%F{cyan}>%f%b '
+PROMPT=$NEWLINE'%B%F{cyan}(%/)%F{green}$(git_prompt)%f '$NEWLINE'%F{cyan}>%f%b '
 RPROMPT=$'%{\e[1A%} %F{8}[%*]%f%{\e[1B%}'
 
 # autosuggestions
