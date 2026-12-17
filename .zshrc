@@ -1,4 +1,4 @@
-# default programs
+# Check for core programs
 if ! command -v nvim >/dev/null 2>&1; then
   echo "nvim not found on PATH."
 fi
@@ -8,6 +8,10 @@ fi
 if ! command -v tmux >/dev/null 2>&1; then
   echo "tmux not found on PATH."
 fi
+if ! command -v delta >/dev/null 2>&1; then
+  echo "delta not found on PATH."
+fi
+
 export EDITOR="nvim"
 export PATH
 # export DISPLAY=:0 # useful for some scripts
