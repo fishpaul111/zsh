@@ -63,8 +63,24 @@ HISTCONTROL=ignoreboth # consecutive duplicates & commands starting with space a
 
 # fzf setup
 if (( $+commands[fzf] )); then
-  source <(fzf --zsh) # allow for fzf history widget
+  # Set up fzf history widget
+  source <(fzf --zsh)
   bindkey '^R' fzf-history-widget
+
+  if [[ -r "${XDG_DATA_HOME:-$HOME/.local/share}/fzf-git.sh/fzf-git.sh" ]]; then
+    if (( $+commands[delta] )); then
+      export FZF_GIT_PAGER="delta --paging=never"
+    else
+      export FZF_GIT_PAGER=cat
+    fi
+    # Set up fzf git hash widget
+    source "${XDG_DATA_HOME:-$HOME/.local/share}/fzf-git.sh/fzf-git.sh"
+    for fzf_git_keymap in emacs vicmd viins; do
+      bindkey -M "$fzf_git_keymap" '^gc' fzf-git-hashes-widget
+      bindkey -M "$fzf_git_keymap" '^g^c' fzf-git-hashes-widget
+    done
+    unset fzf_git_keymap
+  fi
 fi
 
 # Use Debian/Ubuntu's batcat executable in fzf previews.
