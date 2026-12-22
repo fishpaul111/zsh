@@ -30,20 +30,20 @@ la="ls -lah --color=auto --group-directories-first" \
 grep="grep --color=auto" \
 cat="batcat" \
 
-# load modules
+# Load ZSH modules
 zmodload zsh/complist
 autoload -Uz compinit && compinit -d "$XDG_CACHE_HOME/zcompdump-$ZSH_VERSION"
 autoload -U colors && colors
 autoload -Uz edit-command-line && zle -N edit-command-line && bindkey "^X^E" edit-command-line
 
-# cmp opts
+# Completion options
 zstyle ":completion:*" menu select # tab opens cmp menu
 zstyle ":completion:*" special-dirs true # force . and .. to show in cmp menu
 zstyle ":completion:*" list-colors ${(s.:.)LS_COLORS} ma=0\;33 # colorize cmp menu
 # zstyle ":completion:*" file-list true # more detailed list
 zstyle ":completion:*" squeeze-slashes false # explicit disable to allow /*/ expansion
 
-# main opts
+# Main options
 setopt append_history inc_append_history share_history # better history
 # on exit, history appends rather than overwrites; history is appended as soon as cmds executed; history shared across sessions
 setopt auto_menu menu_complete # autocmp first menu match
@@ -56,13 +56,13 @@ setopt interactive_comments # allow comments in shell
 unsetopt prompt_sp # don't autoclean blanklines
 stty stop undef # disable accidental ctrl s
 
-# history opts
+# History options
 HISTSIZE=1000000
 SAVEHIST=1000000
 HISTFILE="$XDG_CACHE_HOME/zsh_history" # move histfile to cache
 HISTCONTROL=ignoreboth # consecutive duplicates & commands starting with space are not saved
 
-# fzf setup
+# Set up FZF
 if (( $+commands[fzf] )); then
   # Set up fzf history widget
   source <(fzf --zsh)
@@ -98,7 +98,15 @@ _fzf_comprun() {
   esac
 }
 
-# set up prompt
+# Set up autosuggestions
+if [[ -r /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+  source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+else
+  echo "zsh-autosuggestions not found. Install it with: sudo apt install zsh-autosuggestions"
+fi
+
+
+# Set up prompt
 setopt PROMPT_SUBST
 git_prompt() {
   [[ -e .git ]] || return  # only when .git exists in *current* dir
@@ -111,10 +119,6 @@ git_prompt() {
 NEWLINE=$'\n'
 PROMPT="${NEWLINE}%B%F{cyan}(%/)%F{green}\$(git_prompt)%f ${NEWLINE}%F{cyan}>%f%b "
 RPROMPT=$'%{\e[1A%} %F{8}[%*]%f%{\e[1B%}'
-
-# autosuggestions
-# requires zsh-autosuggestions
-# source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # syntax highlighting
 # requires zsh-syntax-highlighting package

@@ -145,6 +145,24 @@ See the
 [tmux workflow README](https://github.com/fishpaul111/tmux#tmux-workflow)
 for session and layout management.
 
+## Edit the current command
+
+Press `Ctrl-x`, then `Ctrl-e` to edit the current command or a recalled history
+entry in Neovim. This uses Zsh's built-in `edit-command-line` widget.
+
+## Autosuggestions
+
+The shell shows a dim suggestion from command history as you type. Press
+`Right Arrow` at the end of the command to accept it, or keep typing to ignore
+it. Accepting a suggestion does not execute the command.
+
+Install the Debian/Ubuntu package:
+
+```zsh
+sudo apt install zsh-autosuggestions
+exec zsh -l
+```
+
 ## Optional fuzzy Git pickers
 
 The configuration optionally loads
