@@ -34,6 +34,7 @@ cat="batcat" \
 zmodload zsh/complist
 autoload -Uz compinit && compinit -d "$XDG_CACHE_HOME/zcompdump-$ZSH_VERSION"
 autoload -U colors && colors
+autoload -Uz edit-command-line && zle -N edit-command-line && bindkey "^X^E" edit-command-line
 
 # cmp opts
 zstyle ':completion:*' menu select # tab opens cmp menu
@@ -65,6 +66,8 @@ HISTCONTROL=ignoreboth # consecutive duplicates & commands starting with space a
 if (( $+commands[fzf] )); then
   # Set up fzf history widget
   source <(fzf --zsh)
+  bindkey "^J" history-search-forward
+  bindkey "^K" history-search-backward
   bindkey '^R' fzf-history-widget
 
   if [[ -r "${XDG_DATA_HOME:-$HOME/.local/share}/fzf-git.sh/fzf-git.sh" ]]; then
@@ -94,11 +97,6 @@ _fzf_comprun() {
     *) fzf --preview 'batcat --style=numbers --color=always --line-range :500 {}' "$@" ;;
   esac
 }
-
-# binds
-# ctrl J & K for going up and down in prev commands
-bindkey "^J" history-search-forward
-bindkey "^K" history-search-backward
 
 # set up prompt
 setopt PROMPT_SUBST
