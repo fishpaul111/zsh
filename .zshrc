@@ -69,6 +69,7 @@ if (($+commands[fzf])); then
   bindkey "^J" history-search-forward
   bindkey "^K" history-search-backward
   bindkey "^R" fzf-history-widget
+  bindkey "^P" fzf-file-widget
 
   if [[ -r "${XDG_DATA_HOME:-$HOME/.local/share}/fzf-git.sh/fzf-git.sh" ]]; then
     if (($+commands[delta])); then
