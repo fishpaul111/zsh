@@ -105,6 +105,12 @@ else
   echo "zsh-autosuggestions not found. Install it with: sudo apt install zsh-autosuggestions"
 fi
 
+# Set up syntax highlighting
+if [[ -r /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+  source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+else
+  echo "zsh-syntax-highlighting not found. Install it with: sudo apt install zsh-syntax-highlighting"
+fi
 
 # Set up prompt
 setopt PROMPT_SUBST
@@ -119,7 +125,3 @@ git_prompt() {
 NEWLINE=$'\n'
 PROMPT="${NEWLINE}%B%F{cyan}(%/)%F{green}\$(git_prompt)%f ${NEWLINE}%F{cyan}>%f%b "
 RPROMPT=$'%{\e[1A%} %F{8}[%*]%f%{\e[1B%}'
-
-# syntax highlighting
-# requires zsh-syntax-highlighting package
-# source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

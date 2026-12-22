@@ -163,6 +163,21 @@ sudo apt install zsh-autosuggestions
 exec zsh -l
 ```
 
+## Syntax highlighting
+
+The shell colors commands, arguments, and quoting as you type, helping you
+spot unknown commands and syntax mistakes before executing them.
+
+Install the Debian/Ubuntu package:
+
+```zsh
+sudo apt install zsh-syntax-highlighting
+exec zsh -l
+```
+
+The configuration loads syntax highlighting immediately after autosuggestions
+and after the other widget setup so both plugins work together.
+
 ## Optional fuzzy Git pickers
 
 The configuration optionally loads
