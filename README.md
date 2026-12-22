@@ -4,6 +4,9 @@ This repository contains the XDG-based Zsh configuration. `.zshenv` sets the XDG
 `ZDOTDIR`; `.zprofile` adds local tool directories to `PATH`; `.zshrc` configures the interactive
 shell.
 
+Download examples assume x86-64 (Intel/AMD) Linux or WSL. On ARM64, use the corresponding release
+files and checksums. Commands that install packages by name or build from source stay the same.
+
 ## Core Workstation setup (Linux / WSL)
 
 Run these commands inside your Linux distribution (Debian/Ubuntu).
@@ -47,7 +50,7 @@ setup is verified with fzf 0.75.0. Run this to install the official fzf linux bi
 ```zsh
 tmp=$(mktemp -d)
 fzf_release="https://github.com/junegunn/fzf/releases/download/v0.75.0"
-curl -fL "$fzf_release/fzf-0.75.0-linux_${fzf_arch:?}.tar.gz" \
+curl -fL "$fzf_release/fzf-0.75.0-linux_amd64.tar.gz" \
   -o "$tmp/fzf.tar.gz" &&
 tar -xzf "$tmp/fzf.tar.gz" -C "$tmp" fzf &&
 mkdir -p "$HOME/.local/bin" &&
@@ -71,7 +74,7 @@ package provides `batcat`, used by the shell's file previews.
 Delta is optional: without it, Git pickers use plain previews. This setup was verified with delta
 0.24.0.
 
-For Debian/Ubuntu on x86-64:
+For Debian/Ubuntu:
 
 ```zsh
 tmp=$(mktemp -d)
@@ -87,9 +90,6 @@ rm "$tmp/git-delta.deb"
 rmdir "$tmp"
 delta --version
 ```
-
-For other architectures, use the appropriate
-[official delta release](https://github.com/dandavison/delta/releases).
 
 It is recommended to further configure delta in `.gitconfig` or a dedicated configuration file.
 
@@ -202,14 +202,13 @@ opening the commit picker:
 At the shell prompt, press `Ctrl-g` followed by one of keybindings:
 
 | Key Binding | Select                      |
-| -------------- | --------------------------- |
-| `Ctrl-f` | Files                       |
-| `Ctrl-b` | Branches                    |
-| `Ctrl-c` | Commits (custom shortcut)   |
-| `Ctrl-h` | Commits (upstream shortcut) |
-| `Ctrl-s` | Stashes                     |
-| `?`            | Upstream binding help       |
-
+| ----------- | --------------------------- |
+| `Ctrl-f`    | Files                       |
+| `Ctrl-b`    | Branches                    |
+| `Ctrl-c`    | Commits (custom shortcut)   |
+| `Ctrl-h`    | Commits (upstream shortcut) |
+| `Ctrl-s`    | Stashes                     |
+| `?`         | Upstream binding help       |
 
 For example, inside a Git repository:
 
