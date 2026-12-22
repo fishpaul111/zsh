@@ -19,8 +19,8 @@ export PATH
 # Aliases
 alias \
 \
-configzsh='$EDITOR $ZDOTDIR/.zshrc' \
-reloadzsh='source $ZDOTDIR/.zshrc' \
+configzsh="\$EDITOR \$ZDOTDIR/.zshrc" \
+reloadzsh="source \$ZDOTDIR/.zshrc" \
 configtmux='$EDITOR "${XDG_CONFIG_HOME:-$HOME/.config}/tmux/tmux.conf"' \
 reloadtmux='tmux source-file "${XDG_CONFIG_HOME:-$HOME/.config}/tmux/tmux.conf"' \
 c="clear"
@@ -37,11 +37,11 @@ autoload -U colors && colors
 autoload -Uz edit-command-line && zle -N edit-command-line && bindkey "^X^E" edit-command-line
 
 # cmp opts
-zstyle ':completion:*' menu select # tab opens cmp menu
-zstyle ':completion:*' special-dirs true # force . and .. to show in cmp menu
-zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} ma=0\;33 # colorize cmp menu
-# zstyle ':completion:*' file-list true # more detailed list
-zstyle ':completion:*' squeeze-slashes false # explicit disable to allow /*/ expansion
+zstyle ":completion:*" menu select # tab opens cmp menu
+zstyle ":completion:*" special-dirs true # force . and .. to show in cmp menu
+zstyle ":completion:*" list-colors ${(s.:.)LS_COLORS} ma=0\;33 # colorize cmp menu
+# zstyle ":completion:*" file-list true # more detailed list
+zstyle ":completion:*" squeeze-slashes false # explicit disable to allow /*/ expansion
 
 # main opts
 setopt append_history inc_append_history share_history # better history
@@ -68,7 +68,7 @@ if (( $+commands[fzf] )); then
   source <(fzf --zsh)
   bindkey "^J" history-search-forward
   bindkey "^K" history-search-backward
-  bindkey '^R' fzf-history-widget
+  bindkey "^R" fzf-history-widget
 
   if [[ -r "${XDG_DATA_HOME:-$HOME/.local/share}/fzf-git.sh/fzf-git.sh" ]]; then
     if (( $+commands[delta] )); then
@@ -79,8 +79,8 @@ if (( $+commands[fzf] )); then
     # Set up fzf git hash widget
     source "${XDG_DATA_HOME:-$HOME/.local/share}/fzf-git.sh/fzf-git.sh"
     for fzf_git_keymap in emacs vicmd viins; do
-      bindkey -M "$fzf_git_keymap" '^gc' fzf-git-hashes-widget
-      bindkey -M "$fzf_git_keymap" '^g^c' fzf-git-hashes-widget
+      bindkey -M "$fzf_git_keymap" "^gc" fzf-git-hashes-widget
+      bindkey -M "$fzf_git_keymap" "^g^c" fzf-git-hashes-widget
     done
     unset fzf_git_keymap
   fi
@@ -92,9 +92,9 @@ _fzf_comprun() {
   local command=$1
   shift
   case "$command" in
-    cd) fzf --preview 'ls -la --color=always {}' "$@" ;;
+    cd) fzf --preview "ls -la --color=always {}" "$@" ;;
     export|unset|ssh) fzf "$@" ;;
-    *) fzf --preview 'batcat --style=numbers --color=always --line-range :500 {}' "$@" ;;
+    *) fzf --preview "batcat --style=numbers --color=always --line-range :500 {}" "$@" ;;
   esac
 }
 
@@ -109,7 +109,7 @@ git_prompt() {
   print -r -- "  ${branch//\%/%%}${dirty}"
 }
 NEWLINE=$'\n'
-PROMPT=$NEWLINE'%B%F{cyan}(%/)%F{green}$(git_prompt)%f '$NEWLINE'%F{cyan}>%f%b '
+PROMPT="${NEWLINE}%B%F{cyan}(%/)%F{green}\$(git_prompt)%f ${NEWLINE}%F{cyan}>%f%b "
 RPROMPT=$'%{\e[1A%} %F{8}[%*]%f%{\e[1B%}'
 
 # autosuggestions
