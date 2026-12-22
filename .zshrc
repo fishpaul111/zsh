@@ -18,17 +18,17 @@ export PATH
 
 # Aliases
 alias \
-\
-configzsh="\$EDITOR \$ZDOTDIR/.zshrc" \
-reloadzsh="source \$ZDOTDIR/.zshrc" \
-configtmux='$EDITOR "${XDG_CONFIG_HOME:-$HOME/.config}/tmux/tmux.conf"' \
-reloadtmux='tmux source-file "${XDG_CONFIG_HOME:-$HOME/.config}/tmux/tmux.conf"' \
-c="clear"
-l="ls -lh --color=auto --group-directories-first" \
-ls="ls -h --color=auto --group-directories-first" \
-la="ls -lah --color=auto --group-directories-first" \
-grep="grep --color=auto" \
-cat="batcat" \
+  \
+  configzsh="\$EDITOR \$ZDOTDIR/.zshrc" \
+  reloadzsh="source \$ZDOTDIR/.zshrc" \
+  configtmux='$EDITOR "${XDG_CONFIG_HOME:-$HOME/.config}/tmux/tmux.conf"' \
+  reloadtmux='tmux source-file "${XDG_CONFIG_HOME:-$HOME/.config}/tmux/tmux.conf"' \
+  c="clear" \
+  l="ls -lh --color=auto --group-directories-first" \
+  ls="ls -h --color=auto --group-directories-first" \
+  la="ls -lah --color=auto --group-directories-first" \
+  grep="grep --color=auto" \
+  cat="batcat"
 
 # Load ZSH modules
 zmodload zsh/complist
@@ -37,8 +37,8 @@ autoload -U colors && colors
 autoload -Uz edit-command-line && zle -N edit-command-line && bindkey "^X^E" edit-command-line
 
 # Completion options
-zstyle ":completion:*" menu select # tab opens cmp menu
-zstyle ":completion:*" special-dirs true # force . and .. to show in cmp menu
+zstyle ":completion:*" menu select                             # tab opens cmp menu
+zstyle ":completion:*" special-dirs true                       # force . and .. to show in cmp menu
 zstyle ":completion:*" list-colors ${(s.:.)LS_COLORS} ma=0\;33 # colorize cmp menu
 # zstyle ":completion:*" file-list true # more detailed list
 zstyle ":completion:*" squeeze-slashes false # explicit disable to allow /*/ expansion
@@ -46,24 +46,24 @@ zstyle ":completion:*" squeeze-slashes false # explicit disable to allow /*/ exp
 # Main options
 setopt append_history inc_append_history share_history # better history
 # on exit, history appends rather than overwrites; history is appended as soon as cmds executed; history shared across sessions
-setopt auto_menu menu_complete # autocmp first menu match
-setopt autocd # type a dir to cd
-setopt auto_param_slash # when a dir is completed, add a / instead of a trailing space
+setopt auto_menu menu_complete    # autocmp first menu match
+setopt autocd                     # type a dir to cd
+setopt auto_param_slash           # when a dir is completed, add a / instead of a trailing space
 setopt no_case_glob no_case_match # make cmp case insensitive
-setopt globdots # include dotfiles
-setopt extended_glob # match ~ # ^
-setopt interactive_comments # allow comments in shell
-unsetopt prompt_sp # don't autoclean blanklines
-stty stop undef # disable accidental ctrl s
+setopt globdots                   # include dotfiles
+setopt extended_glob              # match ~ # ^
+setopt interactive_comments       # allow comments in shell
+unsetopt prompt_sp                # don't autoclean blanklines
+stty stop undef                   # disable accidental ctrl s
 
 # History options
 HISTSIZE=1000000
 SAVEHIST=1000000
 HISTFILE="$XDG_CACHE_HOME/zsh_history" # move histfile to cache
-HISTCONTROL=ignoreboth # consecutive duplicates & commands starting with space are not saved
+HISTCONTROL=ignoreboth                 # consecutive duplicates & commands starting with space are not saved
 
 # Set up FZF
-if (( $+commands[fzf] )); then
+if (($+commands[fzf])); then
   # Set up fzf history widget
   source <(fzf --zsh)
   bindkey "^J" history-search-forward
@@ -71,7 +71,7 @@ if (( $+commands[fzf] )); then
   bindkey "^R" fzf-history-widget
 
   if [[ -r "${XDG_DATA_HOME:-$HOME/.local/share}/fzf-git.sh/fzf-git.sh" ]]; then
-    if (( $+commands[delta] )); then
+    if (($+commands[delta])); then
       export FZF_GIT_PAGER="delta --paging=never"
     else
       export FZF_GIT_PAGER=cat
@@ -92,9 +92,9 @@ _fzf_comprun() {
   local command=$1
   shift
   case "$command" in
-    cd) fzf --preview "ls -la --color=always {}" "$@" ;;
-    export|unset|ssh) fzf "$@" ;;
-    *) fzf --preview "batcat --style=numbers --color=always --line-range :500 {}" "$@" ;;
+  cd) fzf --preview "ls -la --color=always {}" "$@" ;;
+  export | unset | ssh) fzf "$@" ;;
+  *) fzf --preview "batcat --style=numbers --color=always --line-range :500 {}" "$@" ;;
   esac
 }
 
@@ -115,7 +115,7 @@ fi
 # Set up prompt
 setopt PROMPT_SUBST
 git_prompt() {
-  [[ -e .git ]] || return  # only when .git exists in *current* dir
+  [[ -e .git ]] || return # only when .git exists in *current* dir
   local branch dirty
   branch=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null) || return
   git diff --quiet --ignore-submodules HEAD 2>/dev/null

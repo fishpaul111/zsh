@@ -3,13 +3,13 @@
 typeset -U path
 local_bin_dirs=()
 for bin_dir in \
-    /opt/nvim-linux-x86_64/bin \
-    /opt/fzf/bin \
-    "$HOME/.fzf/bin" \
-    "$HOME/.local/bin" \
-    "$HOME/bin"
+  /opt/nvim-linux-x86_64/bin \
+  /opt/fzf/bin \
+  "$HOME/.fzf/bin" \
+  "$HOME/.local/bin" \
+  "$HOME/bin"
 do
-    [[ -d "$bin_dir" ]] && local_bin_dirs+=("$bin_dir")
+  [[ -d "$bin_dir" ]] && local_bin_dirs+=("$bin_dir")
 done
 path=($local_bin_dirs $path)
 
