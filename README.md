@@ -47,7 +47,8 @@ Run this to install the official fzf linux binary under `~/.local/bin`:
 
 ```zsh
 tmp=$(mktemp -d)
-curl -fL "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-linux_${fzf_arch:?}.tar.gz" \
+fzf_release="https://github.com/junegunn/fzf/releases/download/v0.75.0"
+curl -fL "$fzf_release/fzf-0.75.0-linux_${fzf_arch:?}.tar.gz" \
   -o "$tmp/fzf.tar.gz" &&
 tar -xzf "$tmp/fzf.tar.gz" -C "$tmp" fzf &&
 mkdir -p "$HOME/.local/bin" &&
@@ -106,7 +107,8 @@ sudo apt-get install build-essential pkg-config libevent-dev libncurses-dev biso
 mkdir -p "$HOME/.local/src"
 cd "$HOME/.local/src"
 curl -fLO https://github.com/tmux/tmux/releases/download/3.8a/tmux-3.8a.tar.gz
-echo 'fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9  tmux-3.8a.tar.gz' | sha256sum -c -
+echo 'fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9  tmux-3.8a.tar.gz' | \
+  sha256sum -c -
 ```
 
 Only after the checksum passes, build and install:
